@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campus Events — мероприятия университета и регистрация участников">
+  <meta name="theme-color" content="#006D77">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Campus Events</title>
+  <script>
+    // цвет заставки — как в сохранённой теме приложения
+    const theme = (localStorage.getItem('flutter.theme') || '').replaceAll('"', '');
+    const dark = theme ? theme === 'dark' : false;
+    const auto = !theme || theme === 'system';
+    if (dark || (auto && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  </script>
+  <style>
+    /* экран загрузки, пока запускается Flutter */
+    body { margin: 0; background: #DDE6E7; }
+    html.dark body { background: #060A0B; }
+    #splash { position: fixed; inset: 0; display: grid; place-items: center; }
+    #splash img { width: 96px; border-radius: 27px; animation: pulse 1s ease-in-out infinite alternate; }
+    @keyframes pulse { to { transform: scale(1.08); opacity: .75; } }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/Icon-192.png" alt="Campus Events"></div>
+  <script>
+    // убираем заставку после первого кадра приложения
+    addEventListener('flutter-first-frame', () => document.getElementById('splash')?.remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
