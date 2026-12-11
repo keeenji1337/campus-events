@@ -42,6 +42,21 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/
+  fonts:
+    - family: Onest
+      fonts:
+        - asset: assets/fonts/onest-regular.ttf
+        - asset: assets/fonts/onest-medium.ttf
+          weight: 500
+        - asset: assets/fonts/onest-bold.ttf
+          weight: 700
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/oswald-semibold.ttf
+          weight: 600
 
 flutter_launcher_icons:
   image_path: assets/icon/icon.png

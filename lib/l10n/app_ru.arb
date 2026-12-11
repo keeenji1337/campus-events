@@ -1,0 +1,236 @@
+{
+  "@@locale": "ru",
+  "start": "Начать",
+  "tabEvents": "Афиша",
+  "tabMy": "Билеты",
+  "tabWeather": "Погода",
+  "tabProfile": "Профиль",
+  "signIn": "Войти",
+  "signUp": "Зарегистрироваться",
+  "signInTitle": "С возвращением",
+  "signUpTitle": "Будем знакомы",
+  "name": "Имя",
+  "email": "Электронная почта",
+  "password": "Пароль",
+  "needField": "Заполните поле",
+  "needEmail": "Введите корректную почту",
+  "needPassword": "Минимум 6 символов",
+  "needTitle": "От 3 до 100 символов",
+  "needCapacity": "Число от {min} до 1000",
+  "@needCapacity": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "search": "Поиск мероприятий",
+  "all": "Все",
+  "catIt": "IT",
+  "catScience": "Наука",
+  "catSport": "Спорт",
+  "catArt": "Творчество",
+  "catCareer": "Карьера",
+  "catOther": "Другое",
+  "seats": "Свободно {free} из {total}",
+  "@seats": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "full": "Мест нет",
+  "joined": "Вы записаны",
+  "past": "Завершено",
+  "join": "Записаться",
+  "leave": "Отменить запись",
+  "joinedMsg": "Вы записаны на мероприятие",
+  "leftMsg": "Запись отменена",
+  "newEvent": "Новое мероприятие",
+  "editEvent": "Изменить мероприятие",
+  "title": "Название",
+  "description": "Описание",
+  "category": "Категория",
+  "place": "Место проведения",
+  "capacity": "Количество мест",
+  "save": "Сохранить",
+  "delete": "Удалить",
+  "cancel": "Отмена",
+  "edit": "Изменить",
+  "deleteTitle": "Удалить мероприятие?",
+  "deleteText": "Записи участников тоже удалятся.",
+  "savedMsg": "Сохранено",
+  "deletedMsg": "Мероприятие удалено",
+  "organizer": "Организатор",
+  "participants": "Участники: {count}",
+  "@participants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noParticipants": "Пока никто не записался",
+  "emptyEvents": "Пока нет мероприятий",
+  "emptyEventsText": "Создайте первое или добавьте примеры",
+  "addSamples": "Добавить примеры",
+  "emptySearch": "Ничего не найдено",
+  "emptySearchText": "Измените запрос или фильтр",
+  "reset": "Сбросить",
+  "segCreated": "Организую",
+  "gone": "Мероприятие недоступно",
+  "retry": "Повторить",
+  "errorTitle": "Что-то пошло не так",
+  "errNetwork": "Нет соединения с интернетом",
+  "errTimeout": "Сервер отвечает слишком долго",
+  "errPermission": "Недостаточно прав для действия",
+  "errNotFound": "Данные не найдены",
+  "errCredentials": "Неверная почта или пароль",
+  "errEmailInUse": "Эта почта уже зарегистрирована",
+  "errTooMany": "Слишком много попыток, подождите",
+  "errServer": "Ошибка сервера, попробуйте позже",
+  "errUnknown": "Неизвестная ошибка",
+  "cityHint": "Название города",
+  "emptyCity": "Город не найден",
+  "emptyForecast": "Нет данных прогноза",
+  "wClear": "Ясно",
+  "wCloudy": "Облачно",
+  "wFog": "Туман",
+  "wRain": "Дождь",
+  "wSnow": "Снег",
+  "wStorm": "Гроза",
+  "rain": "Осадки {value}%",
+  "@rain": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "wind": "Ветер {value} км/ч",
+  "@wind": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Сегодня",
+  "forecastDay": "Прогноз на день мероприятия",
+  "myEventsDay": "Ваших мероприятий: {count}",
+  "@myEventsDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "faculty": "Факультет",
+  "group": "Группа",
+  "editProfile": "Редактировать профиль",
+  "notSet": "Не указано",
+  "settings": "Настройки",
+  "language": "Язык",
+  "themeSystem": "Авто",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "push": "Уведомления",
+  "pushOn": "Включены",
+  "pushOff": "Выключены",
+  "pushDenied": "Запрещены в настройках устройства",
+  "copyToken": "Скопировать токен устройства",
+  "copied": "Скопировано",
+  "signOut": "Выйти",
+  "signOutTitle": "Выйти из аккаунта?",
+  "feedTitle": "Куда сегодня, {name}?",
+  "@feedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "byDays": "По дням",
+  "anyDay": "Все",
+  "tomorrow": "Завтра",
+  "going": "Идут {count}",
+  "@going": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "browse": "Что по душе?",
+  "onlyFree": "Есть места",
+  "thisWeek": "На этой неделе",
+  "found": "Нашлось: {count}",
+  "@found": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyCategory": "Здесь пока пусто",
+  "emptyCategoryText": "Станьте первым организатором",
+  "upcoming": "Будущие",
+  "pastTab": "Прошедшие",
+  "emptyTickets": "Билетов пока нет",
+  "emptyTicketsText": "Выберите событие в афише, и билет появится здесь",
+  "toFeed": "Открыть афишу",
+  "emptyPast": "Здесь появятся события, где вы побывали",
+  "when": "Когда",
+  "where": "Где",
+  "inDays": "через {count} дн.",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inHours": "через {count} ч",
+  "@inHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "soon": "совсем скоро",
+  "showTicket": "Показать билет",
+  "gotTicket": "Билет ваш!",
+  "gotTicketText": "Покажите его организатору на входе",
+  "great": "Отлично",
+  "studentCard": "Студенческий",
+  "tapToFlip": "Нажмите, чтобы перевернуть",
+  "collection": "Коллекция",
+  "collectionText": "Сходите на событие каждой категории: {count} из 6",
+  "@collectionText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appearance": "Оформление",
+  "account": "Аккаунт",
+  "tabSignIn": "Вход",
+  "tabSignUp": "Регистрация",
+  "yourName": "Ваше имя",
+  "story1": "Кампус живёт. Присоединяйтесь",
+  "story2": "Афиша на каждый вечер",
+  "story3": "Билет в одно касание",
+  "cover": "Обложка",
+  "dateLabel": "Дата",
+  "timeLabel": "Время",
+  "createEvent": "Создать мероприятие",
+  "about": "О событии",
+  "seatsLeft": "свободно мест",
+  "feedTitleShort": "Куда сегодня?"
+}
