@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Пользователь вошёл в аккаунт
+    function signedIn() { return request.auth != null; }
+    // Текущий пользователь — владелец записи
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    // Путь к документу мероприятия
+    function eventPath(id) { return /databases/$(database)/documents/events/$(id); }
+    // Путь к заявке текущего пользователя на мероприятие
+    function myReg(id) { return /databases/$(database)/documents/registrations/$(id + '_' + request.auth.uid); }
+    // Какие поля меняет запрос
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // Поля мероприятия заполнены корректно
+    function validEvent(d) {
+      return d.title is string && d.title.size() >= 3 && d.title.size() <= 100
+        && d.description is string && d.description.size() <= 2000
+        && d.startsAt is timestamp && d.capacity is int && d.capacity <= 1000
+        && d.registered is int && d.registered >= 0 && d.registered <= d.capacity;
+    }
+
+    // Профиль видит и меняет только его владелец
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+    }
+
+    match /events/{id} {
+      allow read: if signedIn();
+      allow create: if isMe(request.resource.data.authorId)
+        && request.resource.data.registered == 0 && validEvent(request.resource.data);
+      // Автор правит описание; участник меняет только счётчик мест на единицу
+      allow update: if validEvent(request.resource.data) && (
+        (isMe(resource.data.authorId)
+          && changed().hasOnly(['title', 'description', 'category', 'location', 'startsAt', 'capacity', 'cover']))
+        || (signedIn() && changed().hasOnly(['registered']) && (
+          (request.resource.data.registered == resource.data.registered + 1
+            && !exists(myReg(id)) && existsAfter(myReg(id)))
+          || (request.resource.data.registered == resource.data.registered - 1
+            && exists(myReg(id)) && !existsAfter(myReg(id))))));
+      allow delete: if isMe(resource.data.authorId);
+    }
+
+    match /registrations/{regId} {
+      allow get: if signedIn() && (resource == null
+        || isMe(resource.data.userId) || isMe(resource.data.authorId));
+      allow list: if isMe(resource.data.userId) || isMe(resource.data.authorId);
+      // Заявка создаётся только вместе с увеличением счётчика мест
+      allow create: if isMe(request.resource.data.userId)
+        && regId == request.resource.data.eventId + '_' + request.auth.uid
+        && request.resource.data.authorId == get(eventPath(request.resource.data.eventId)).data.authorId
+        && getAfter(eventPath(request.resource.data.eventId)).data.registered
+          == get(eventPath(request.resource.data.eventId)).data.registered + 1;
+      // Удаляет сам участник (место освобождается) или автор вместе с мероприятием
+      allow delete: if (isMe(resource.data.userId) || isMe(resource.data.authorId))
+        && (!existsAfter(eventPath(resource.data.eventId))
+          || (isMe(resource.data.userId)
+            && getAfter(eventPath(resource.data.eventId)).data.registered
+              == get(eventPath(resource.data.eventId)).data.registered - 1));
+    }
+  }
+}
