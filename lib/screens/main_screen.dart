@@ -52,6 +52,7 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
           child: FadeTransition(                                                                 // плавная смена вкладок
             opacity: _fade,                                                                      // прозрачность
             child: IndexedStack(                                                                 // вкладки сохраняют состояние
+              clipBehavior: Clip.none,                                                           // не обрезаем свечение афиши
               index: tab,                                                                        // какая видна
               children: [                                                                        // все вкладки
                 for (final (i, page) in _pages.indexed)                                          // по очереди

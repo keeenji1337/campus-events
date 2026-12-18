@@ -41,7 +41,7 @@ class WeatherScreen extends StatelessWidget { // прогноз погоды и�
             s.city.name,                                                         // город
             style: poster(38),                                                   // крупно
           ),                                                                     // конец Text
-          subtitle: Text(s.city.country),                                        // страна
+          subtitle: Text([s.city.country, 'Open-Meteo.com'].join(' · ')),        // страна и источник данных
           trailing: const Icon(LucideIcons.search),                              // лупа
         ),                                                                       // конец ListTile
         Expanded(                                                                // остальное место

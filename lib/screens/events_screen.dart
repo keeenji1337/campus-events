@@ -25,6 +25,7 @@ class EventsScreen extends StatelessWidget { // афиша мероприяти�
   Widget build(BuildContext context) {                                                // построение виджета
     final s = context.watch<EventsCubit>().state;                                     // состояние афиши
     return Stack(                                                                     // слои друг на друге
+      clipBehavior: Clip.none,                                                        // свечение видно под строкой состояния
       children: [                                                                     // слои
         _Glow(s.category),                                                            // свечение цвета категории
         CustomScrollView(                                                             // общая прокрутка

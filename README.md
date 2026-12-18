@@ -74,6 +74,8 @@ flutter run -d chrome --web-port 5000
 
 На Windows можно проще: двойной клик по `run_web.bat`. Он соберёт приложение и откроет `http://localhost:5000`. Пересборка после изменений: `run_web.bat rebuild`.
 
+На Android: запустите эмулятор в Android Studio (Device Manager) и выполните `flutter run`. Собрать APK: `flutter build apk --release`, файл появится в `build/app/outputs/flutter-apk`.
+
 Тесты:
 
 ```bash
@@ -111,7 +113,7 @@ flutter test
 
 ## Известные ограничения
 
-- Проверено в браузере Chrome. На устройствах Android и iOS не проверялось.
+- Проверено в браузере Chrome и в эмуляторе Android 17. На iOS и физических телефонах не проверялось.
 - Push требует разрешения в браузере и включённых уведомлений в системе.
 - Уведомления отправляются вручную из консоли Firebase.
 - Нет восстановления пароля.
